@@ -1,0 +1,2 @@
+# -SMART-CURRICULUM-ACTIVITIES-AND-ATTENDANCE-APP-
+Smart Curriculum Activities and Attendance App is a web-based college management system developed using HTML, CSS, JavaScript, Node.js, Express.js, and MySQL. It provides role-based dashboards for Admin, Faculty, and Students to manage attendance, curriculum activities, assignments, internal marks, timetables, and academic performance efficiently.
