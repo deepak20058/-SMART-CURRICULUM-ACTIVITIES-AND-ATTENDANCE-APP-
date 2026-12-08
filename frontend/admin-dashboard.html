@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartEdu | Admin Control Center</title>
+    
+    <!-- Bootstrap 5, FontAwesome & Chart.js -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="sidebar-brand-text">
+                SmartEdu
+                <small>Admin Portal</small>
+            </div>
+        </div>
+
+        <ul class="sidebar-nav">
+            <li class="sidebar-section-title">Core Management</li>
+            <li>
+                <a class="nav-link-custom active" onclick="switchTab('overview', this)">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span class="nav-text">Dashboard Overview</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link-custom" onclick="switchTab('students', this)">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span class="nav-text">Student Management</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link-custom" onclick="switchTab('faculty', this)">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span class="nav-text">Faculty Management</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link-custom" onclick="switchTab('mentors', this)">
+                    <i class="fa-solid fa-people-arrows"></i>
+                    <span class="nav-text">Mentor Assignments</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link-custom" onclick="switchTab('departments', this)">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span class="nav-text">Departments</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link-custom" onclick="switchTab('subjects', this)">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span class="nav-text">Subjects & Syllabus</span>
+                </a>
+            </li>
+
+            <li class="sidebar-section-title">Monitoring & Academics</li>
+            <li>
+                <a class="nav-link-custom" onclick="switchTab('attendance', this)">
+                    <i class="fa-solid fa-clipboard-user"></i>
+                    <span class="nav-text">Attendance Monitor</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link-custom" onclick="switchTab('calendar', this)">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span class="nav-text">Academic Calendar</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link-custom" onclick="switchTab('announcements', this)">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span class="nav-text">Announcements</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link-custom" onclick="switchTab('reports', this)">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span class="nav-text">Official Reports</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link-custom" onclick="switchTab('logs', this)">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span class="nav-text">Activity Logs</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <button class="btn btn-outline-danger w-100 btn-sm text-start d-flex align-items-center gap-2" onclick="SmartEdu.logout()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span class="nav-text">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN WRAPPER -->
+    <div class="main-wrapper">
+        <!-- TOP NAVIGATION -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="btn-icon" id="sidebarToggle" title="Toggle Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h5 class="mb-0 fw-bold d-none d-md-block" id="currentSectionTitle">Admin Dashboard</h5>
+            </div>
+
+            <div class="topbar-right">
+                <!-- Notifications Dropdown -->
+                <div class="dropdown">
+                    <button class="btn-icon" id="notificationBell" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge-counter" id="notificationCount">0</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end shadow-lg p-0" style="width: 320px; max-height: 400px; overflow-y: auto;">
+                        <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-light">
+                            <span class="fw-bold small">System Notifications</span>
+                            <button class="btn btn-link btn-sm p-0 text-decoration-none smaller" onclick="SmartEdu.markAllNotificationsRead()">Mark all read</button>
+                        </div>
+                        <div id="notificationList"></div>
+                    </div>
+                </div>
+
+                <!-- User Profile Dropdown -->
+                <div class="dropdown">
+                    <div class="user-profile-badge" data-bs-toggle="dropdown">
+                        <div class="avatar-circle user-avatar-display">A</div>
+                        <div class="d-none d-sm-block text-start">
+                            <div class="fw-semibold small user-name-display">Administrator</div>
+                            <div class="text-muted smaller user-role-display">ADMIN</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-muted smaller ms-1"></i>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                        <li><h6 class="dropdown-header">Administrator Account</h6></li>
+                        <li><a class="dropdown-item small" href="#" data-bs-toggle="modal" data-bs-target="#changePasswordModal"><i class="fa-solid fa-key me-2 text-muted"></i>Change Password</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item small text-danger" href="#" onclick="SmartEdu.logout()"><i class="fa-solid fa-right-from-bracket me-2"></i>Sign Out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="page-content">
+
+            <!-- 1. OVERVIEW TAB -->
+            <section id="tab-overview" class="module-tab-content active">
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon primary"><i class="fa-solid fa-user-graduate"></i></div>
+                            <div>
+                                <div class="stat-title">Total Students</div>
+                                <div class="stat-value" id="stat-students">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon success"><i class="fa-solid fa-chalkboard-user"></i></div>
+                            <div>
+                                <div class="stat-title">Faculty Members</div>
+                                <div class="stat-value" id="stat-faculty">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon info"><i class="fa-solid fa-building-columns"></i></div>
+                            <div>
+                                <div class="stat-title">Departments</div>
+                                <div class="stat-value" id="stat-departments">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon warning"><i class="fa-solid fa-book-open"></i></div>
+                            <div>
+                                <div class="stat-title">Total Subjects</div>
+                                <div class="stat-value" id="stat-subjects">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Metric Row -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card-custom h-100">
+                            <div class="card-body-custom d-flex align-items-center gap-3">
+                                <div class="stat-icon primary"><i class="fa-solid fa-percent"></i></div>
+                                <div>
+                                    <div class="text-muted small fw-medium">Institution Overall Attendance</div>
+                                    <h3 class="fw-bold mb-0 text-primary" id="stat-overall-attendance">0%</h3>
+                                    <small class="text-muted">Across all departments</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card-custom h-100">
+                            <div class="card-body-custom d-flex align-items-center gap-3">
+                                <div class="stat-icon danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                <div>
+                                    <div class="text-muted small fw-medium" id="overviewShortageLabel">Attendance Shortage (&lt; 75%)</div>
+                                    <h3 class="fw-bold mb-0 text-danger" id="stat-low-attendance-count">0</h3>
+                                    <small class="text-muted">Students requiring intervention</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-xl-4">
+                        <div class="card-custom h-100">
+                            <div class="card-body-custom d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="text-muted small fw-medium">Quick Academic Action</div>
+                                    <div class="fw-semibold">Direct Management</div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-primary-custom" onclick="openAddStudentModal()"><i class="fa-solid fa-user-plus"></i> Add Student</button>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="openAddFacultyModal()"><i class="fa-solid fa-user-tie"></i> Add Faculty</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-8">
+                        <div class="card-custom h-100">
+                            <div class="card-header-custom">
+                                <h6 class="card-header-title"><i class="fa-solid fa-chart-line text-primary"></i> Monthly Attendance Trends</h6>
+                                <span class="badge bg-light text-muted border">Real Database Records</span>
+                            </div>
+                            <div class="card-body-custom">
+                                <canvas id="monthlyAttendanceChart" height="95"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card-custom h-100">
+                            <div class="card-header-custom">
+                                <h6 class="card-header-title"><i class="fa-solid fa-chart-pie text-success"></i> Department Distribution</h6>
+                            </div>
+                            <div class="card-body-custom">
+                                <canvas id="deptDistributionChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities Table -->
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h6 class="card-header-title"><i class="fa-solid fa-clock-rotate-left text-info"></i> Recent Administrative & System Activities</h6>
+                        <button class="btn btn-sm btn-link text-decoration-none" onclick="switchTab('logs')">View All Logs</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-custom">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Action</th>
+                                    <th>Details</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="overview-recent-logs">
+                                <tr><td colspan="5" class="text-center text-muted py-3">Loading recent activities...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. STUDENT MANAGEMENT TAB -->
+            <section id="tab-students" class="module-tab-content">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h6 class="card-header-title"><i class="fa-solid fa-user-graduate text-primary"></i> Student Directory & Management</h6>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-sm btn-outline-success" onclick="openBulkImportModal()"><i class="fa-solid fa-file-excel me-1"></i> Bulk Excel Import</button>
+                            <a href="/api/reports/students/excel" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-download me-1"></i> Export Excel</a>
+                            <button class="btn btn-sm btn-primary-custom" onclick="openAddStudentModal()"><i class="fa-solid fa-plus me-1"></i> Add Student</button>
+                        </div>
+                    </div>
+                    <div class="p-3 border-bottom bg-light">
+                        <div class="row g-2">
+                            <div class="col-md-5">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text bg-white"><i class="fa-solid fa-search text-muted"></i></span>
+                                    <input type="text" id="studentSearchInput" class="form-control" placeholder="Search by name, email or register number..." onkeyup="filterStudents()">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select id="studentDeptFilter" class="form-select form-select-sm" onchange="filterStudents()">
+                                    <option value="">All Departments</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <select id="studentSemFilter" class="form-select form-select-sm" onchange="filterStudents()">
+                                    <option value="">All Semesters</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-sm btn-outline-secondary w-100" onclick="loadStudents()"><i class="fa-solid fa-arrows-rotate"></i> Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Register No</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>Semester / Sec</th>
+                                    <th>Faculty Mentor</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody">
+                                <tr><td colspan="8" class="text-center py-4">Loading student directory...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. FACULTY MANAGEMENT TAB -->
+            <section id="tab-faculty" class="module-tab-content">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h6 class="card-header-title"><i class="fa-solid fa-chalkboard-user text-success"></i> Faculty Directory & Workload</h6>
+                        <button class="btn btn-sm btn-primary-custom" onclick="openAddFacultyModal()"><i class="fa-solid fa-plus me-1"></i> Add Faculty Member</button>
+                    </div>
+                    <div class="p-3 border-bottom bg-light">
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text bg-white"><i class="fa-solid fa-search text-muted"></i></span>
+                                    <input type="text" id="facultySearchInput" class="form-control" placeholder="Search faculty by name, code, or email..." onkeyup="filterFaculty()">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <select id="facultyDeptFilter" class="form-select form-select-sm" onchange="filterFaculty()">
+                                    <option value="">All Departments</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-sm btn-outline-secondary w-100" onclick="loadFaculty()"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Faculty Code</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Designation</th>
+                                    <th>Assigned Subjects</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="facultyTableBody">
+                                <tr><td colspan="7" class="text-center py-4">Loading faculty records...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. DEPARTMENTS TAB -->
+            <section id="tab-departments" class="module-tab-content">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h6 class="card-header-title"><i class="fa-solid fa-building-columns text-info"></i> Department Management</h6>
+                        <button class="btn btn-sm btn-primary-custom" onclick="openAddDepartmentModal()"><i class="fa-solid fa-plus me-1"></i> Add Department</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Department Name</th>
+                                    <th>Description</th>
+                                    <th>Total Students</th>
+                                    <th>Total Faculty</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="departmentTableBody">
+                                <tr><td colspan="6" class="text-center py-4">Loading departments...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. SUBJECTS TAB -->
+            <section id="tab-subjects" class="module-tab-content">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h6 class="card-header-title"><i class="fa-solid fa-book-open text-warning"></i> Curriculum Subjects</h6>
+                        <button class="btn btn-sm btn-primary-custom" onclick="openAddSubjectModal()"><i class="fa-solid fa-plus me-1"></i> Add Subject</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Subject Code</th>
+                                    <th>Subject Name</th>
+                                    <th>Department</th>
+                                    <th>Semester</th>
+                                    <th>Credits</th>
+                                    <th>Type</th>
+                                    <th>Assigned Faculty</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subjectTableBody">
+                                <tr><td colspan="8" class="text-center py-4">Loading subjects...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. ATTENDANCE MONITOR TAB -->
+            <section id="tab-attendance" class="module-tab-content">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h6 class="card-header-title"><i class="fa-solid fa-clipboard-user text-primary"></i> Institution-Wide Attendance Monitoring</h6>
+                        <div class="d-flex gap-2">
+                            <a href="/api/reports/attendance/excel" class="btn btn-sm btn-outline-success"><i class="fa-solid fa-file-excel me-1"></i> Download Excel</a>
+                            <a href="/api/reports/attendance/pdf" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-file-pdf me-1"></i> Download PDF</a>
+                        </div>
+                    </div>
+                    <div class="p-3 border-bottom bg-light">
+                        <!-- Attendance Eligibility Threshold Control -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 mb-3 bg-white border rounded shadow-sm">
+                            <div>
+                                <div class="fw-bold text-dark small"><i class="fa-solid fa-sliders text-primary me-1"></i> Minimum Attendance Eligibility Criteria</div>
+                                <small class="text-muted">Increase or decrease the required percentage for exam eligibility across all departments &amp; student dashboards.</small>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <div class="input-group input-group-sm" style="width: auto;">
+                                    <button class="btn btn-outline-secondary" type="button" onclick="adjustEligibility(-5)" title="Decrease by 5%">-5%</button>
+                                    <button class="btn btn-outline-secondary" type="button" onclick="adjustEligibility(-1)" title="Decrease by 1%">-</button>
+                                    <input type="number" id="attEligibilityInput" class="form-control text-center fw-bold text-dark bg-white" value="75" min="1" max="100" step="1" onkeydown="if(event.key==='Enter'){event.preventDefault();saveAttendanceEligibility();}" style="width: 78px; flex: 0 0 78px; padding: 0.25rem 0.4rem;">
+                                    <span class="input-group-text bg-light fw-semibold">%</span>
+                                    <button class="btn btn-outline-secondary" type="button" onclick="adjustEligibility(1)" title="Increase by 1%">+</button>
+                                    <button class="btn btn-outline-secondary" type="button" onclick="adjustEligibility(5)" title="Increase by 5%">+5%</button>
+                                </div>
+                                <button class="btn btn-sm btn-primary-custom" onclick="saveAttendanceEligibility()">
+                                    <i class="fa-solid fa-check me-1"></i> Apply Eligibility
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Live Summary Badges + Filters -->
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="badge bg-secondary-subtle text-dark border px-3 py-2">Total Students: <strong id="attSummaryTotal">0</strong></span>
+                            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2">Eligible (≥ <span class="attThresholdText">75</span>%): <strong id="attSummaryEligible">0</strong></span>
+                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2">Ineligible (&lt; <span class="attThresholdText">75</span>%): <strong id="attSummaryIneligible">0</strong></span>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-md-4">
+                                <label class="small text-muted fw-semibold">Filter by Department</label>
+                                <select id="attDeptFilter" class="form-select form-select-sm" onchange="loadAttendanceMonitoring()">
+                                    <option value="">All Departments</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="small text-muted fw-semibold">From Date</label>
+                                <input type="date" id="attDateFrom" class="form-control form-control-sm" onchange="loadAttendanceMonitoring()">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="small text-muted fw-semibold">To Date</label>
+                                <input type="date" id="attDateTo" class="form-control form-control-sm" onchange="loadAttendanceMonitoring()">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Register No</th>
+                                    <th>Student Name</th>
+                                    <th>Department</th>
+                                    <th>Conducted</th>
+                                    <th>Present (P)</th>
+                                    <th>Late (L)</th>
+                                    <th>Absent (A)</th>
+                                    <th>Attendance %</th>
+                                    <th>Intervention</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceMonitorBody">
+                                <tr><td colspan="9" class="text-center py-4">Loading attendance records...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. ACADEMIC CALENDAR TAB -->
+            <section id="tab-calendar" class="module-tab-content">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h6 class="card-header-title"><i class="fa-solid fa-calendar-days text-info"></i> Academic Calendar & Semester Schedules</h6>
+                        <button class="btn btn-sm btn-primary-custom" onclick="openAddCalendarModal()"><i class="fa-solid fa-plus me-1"></i> Add Calendar Event</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Event Title</th>
+                                    <th>Type</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Description</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="calendarTableBody">
+                                <tr><td colspan="6" class="text-center py-4">Loading academic calendar...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. ANNOUNCEMENTS TAB -->
+            <section id="tab-announcements" class="module-tab-content">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h6 class="card-header-title"><i class="fa-solid fa-bullhorn text-warning"></i> Campus Announcements</h6>
+                        <button class="btn btn-sm btn-primary-custom" onclick="openAddAnnouncementModal()"><i class="fa-solid fa-plus me-1"></i> Broadcast Announcement</button>
+                    </div>
+                    <div class="card-body-custom" id="announcementsList">
+                        <div class="text-center text-muted py-4">Loading announcements...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. OFFICIAL REPORTS TAB -->
+            <section id="tab-reports" class="module-tab-content">
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card-custom text-center p-4">
+                            <div class="stat-icon primary mx-auto mb-3"><i class="fa-solid fa-file-excel"></i></div>
+                            <h5>Student Directory Export</h5>
+                            <p class="text-muted small">Complete list of registered students with department, semester, and contact information.</p>
+                            <a href="/api/reports/students/excel" class="btn btn-primary-custom w-100 justify-content-center"><i class="fa-solid fa-download"></i> Download Excel</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card-custom text-center p-4">
+                            <div class="stat-icon success mx-auto mb-3"><i class="fa-solid fa-table"></i></div>
+                            <h5>Attendance Master (Excel)</h5>
+                            <p class="text-muted small">Institution-wide attendance records with present, late, absent counts and percentages.</p>
+                            <a href="/api/reports/attendance/excel" class="btn btn-primary-custom w-100 justify-content-center"><i class="fa-solid fa-download"></i> Download Excel</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card-custom text-center p-4">
+                            <div class="stat-icon danger mx-auto mb-3"><i class="fa-solid fa-file-pdf"></i></div>
+                            <h5>Attendance Summary (PDF)</h5>
+                            <p class="text-muted small">Printable official attendance summary report formatted with regulatory header.</p>
+                            <a href="/api/reports/attendance/pdf" class="btn btn-outline-danger w-100 justify-content-center"><i class="fa-solid fa-file-pdf"></i> Download Official PDF</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. ACTIVITY LOGS TAB -->
+            <section id="tab-logs" class="module-tab-content">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h6 class="card-header-title"><i class="fa-solid fa-clock-rotate-left text-muted"></i> System Security & Activity Logs</h6>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="loadActivityLogs()"><i class="fa-solid fa-arrows-rotate"></i> Refresh Logs</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Action</th>
+                                    <th>Details</th>
+                                    <th>IP Address</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityLogsBody">
+                                <tr><td colspan="7" class="text-center py-4">Loading system logs...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 11. MENTOR ASSIGNMENTS TAB -->
+            <section id="tab-mentors" class="module-tab-content">
+                <div class="card-custom mb-4">
+                    <div class="card-header-custom">
+                        <div>
+                            <h6 class="card-header-title"><i class="fa-solid fa-people-arrows text-primary"></i> Faculty Mentor – Student Assignments</h6>
+                            <small class="text-muted">Assign students to faculty mentors so mentors can monitor attendance, marks, and parent details.</small>
+                        </div>
+                        <button class="btn btn-sm btn-primary-custom" onclick="openAssignMentorModal()"><i class="fa-solid fa-user-plus me-1"></i> Assign Student to Faculty</button>
+                    </div>
+
+                    <!-- Faculty Mentor Workload Strip -->
+                    <div class="p-3 border-bottom bg-light">
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-4">
+                                <select id="mentorDeptFilter" class="form-select form-select-sm" onchange="loadMentorAssignments()">
+                                    <option value="">All Departments</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <select id="mentorFacultyFilter" class="form-select form-select-sm" onchange="loadMentorAssignments()">
+                                    <option value="">All Faculty Mentors</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text bg-white"><i class="fa-solid fa-search text-muted"></i></span>
+                                    <input type="text" id="mentorSearchInput" class="form-control" placeholder="Search student or mentor..." onkeyup="filterMentorTable()">
+                                </div>
+                            </div>
+                        </div>
+                        <div id="mentorWorkloadPills" class="d-flex gap-2 flex-wrap"></div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Register No</th>
+                                    <th>Student Name</th>
+                                    <th>Department</th>
+                                    <th>Assigned Faculty Mentor</th>
+                                    <th>Notes</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mentorTableBody">
+                                <tr><td colspan="6" class="text-center py-4">Loading mentor assignments...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<!-- ======================================================= -->
+<!-- MODALS -->
+<!-- ======================================================= -->
+
+<!-- ADD STUDENT MODAL -->
+<div class="modal fade" id="addStudentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fa-solid fa-user-plus me-2"></i>Create New Student Account</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="addStudentForm" onsubmit="submitAddStudent(event)">
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" id="stdName" class="form-control" required placeholder="John Doe">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Register / Roll Number *</label>
+                            <input type="text" id="stdRegNo" class="form-control" required placeholder="REG2026CSE045">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" id="stdEmail" class="form-control" required placeholder="student@college.edu">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Password *</label>
+                            <input type="password" id="stdPassword" class="form-control" required minlength="6" placeholder="Minimum 6 characters">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Department *</label>
+                            <select id="stdDept" class="form-select" required></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Semester *</label>
+                            <select id="stdSem" class="form-select" required></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Section</label>
+                            <select id="stdSec" class="form-select">
+                                <option value="">Select Section</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" id="stdPhone" class="form-control" placeholder="9876543210">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Academic Year</label>
+                            <input type="text" id="stdAcadYear" class="form-control" value="2026-2027">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Parent / Guardian Name</label>
+                            <input type="text" id="stdParentName" class="form-control" placeholder="Parent full name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Parent Phone</label>
+                            <input type="tel" id="stdParentPhone" class="form-control" placeholder="9845000000">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary-custom btn-sm">Create Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- BULK IMPORT STUDENTS MODAL -->
+<div class="modal fade" id="bulkImportModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title"><i class="fa-solid fa-file-excel me-2"></i>Bulk Import Students via Excel</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="bulkImportForm" onsubmit="submitBulkImport(event)">
+                <div class="modal-body p-4">
+                    <p class="text-muted small">Upload an Excel (.xlsx) file containing student columns: <code>Name</code>, <code>Email</code>, <code>RegisterNumber</code>, <code>DepartmentCode</code>, <code>SemesterNumber</code>, <code>SectionName</code>.</p>
+                    <div class="mb-3">
+                        <label class="form-label">Select Excel File</label>
+                        <input type="file" id="excelFile" class="form-control" accept=".xlsx, .xls" required>
+                    </div>
+                    <div id="bulkImportStatus" class="alert d-none py-2 small"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success btn-sm">Upload & Import</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ADD FACULTY MODAL -->
+<div class="modal fade" id="addFacultyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title"><i class="fa-solid fa-user-plus me-2"></i>Create Faculty Account</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="addFacultyForm" onsubmit="submitAddFaculty(event)">
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Faculty Full Name *</label>
+                            <input type="text" id="facName" class="form-control" required placeholder="Dr. Jane Smith">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Faculty Code / ID *</label>
+                            <input type="text" id="facCode" class="form-control" required placeholder="FAC-CSE-002">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" id="facEmail" class="form-control" required placeholder="faculty@college.edu">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Password *</label>
+                            <input type="password" id="facPassword" class="form-control" required minlength="6" placeholder="Minimum 6 characters">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Department *</label>
+                            <select id="facDept" class="form-select" required></select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Designation</label>
+                            <input type="text" id="facDesignation" class="form-control" placeholder="Assistant Professor">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Qualification</label>
+                            <input type="text" id="facQualification" class="form-control" placeholder="Ph.D / M.Tech">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" id="facPhone" class="form-control" placeholder="9876543210">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success btn-sm">Create Faculty</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ASSIGN SUBJECTS TO FACULTY MODAL -->
+<div class="modal fade" id="assignSubjectModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fa-solid fa-book-bookmark me-2"></i>Assign Subjects to Faculty</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="assignSubjectForm" onsubmit="submitAssignSubject(event)">
+                <div class="modal-body p-4">
+                    <input type="hidden" id="assignFacultyId">
+                    <p class="fw-semibold text-muted small mb-2" id="assignFacultyName"></p>
+                    <label class="form-label">Select Subject *</label>
+                    <select id="assignSubjectSelect" class="form-select mb-3" required></select>
+                    <label class="form-label">Section (Optional)</label>
+                    <select id="assignSectionSelect" class="form-select">
+                        <option value="">All Sections</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary-custom btn-sm">Confirm Assignment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ADD DEPARTMENT MODAL -->
+<div class="modal fade" id="addDepartmentModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title"><i class="fa-solid fa-building-columns me-2"></i>Add Department</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="addDepartmentForm" onsubmit="submitAddDepartment(event)">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label">Department Code *</label>
+                        <input type="text" id="deptCode" class="form-control" required placeholder="e.g. IT, AI, MECH">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Department Name *</label>
+                        <input type="text" id="deptName" class="form-control" required placeholder="e.g. Information Technology">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea id="deptDesc" class="form-control" rows="2" placeholder="Brief department description..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-info text-white btn-sm">Save Department</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ADD SUBJECT MODAL -->
+<div class="modal fade" id="addSubjectModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title"><i class="fa-solid fa-book me-2"></i>Add Academic Subject</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="addSubjectForm" onsubmit="submitAddSubject(event)">
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Subject Code *</label>
+                            <input type="text" id="subCode" class="form-control" required placeholder="e.g. CS501">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Subject Title *</label>
+                            <input type="text" id="subName" class="form-control" required placeholder="e.g. Database Management Systems">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Department *</label>
+                            <select id="subDept" class="form-select" required></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Semester *</label>
+                            <select id="subSem" class="form-select" required></select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Credits</label>
+                            <input type="number" id="subCredits" class="form-control" value="3" min="1" max="10">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Type</label>
+                            <select id="subType" class="form-select">
+                                <option value="theory">Theory</option>
+                                <option value="lab">Laboratory</option>
+                                <option value="elective">Elective</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Syllabus Overview</label>
+                            <textarea id="subSyllabus" class="form-control" rows="2" placeholder="Key topics covered..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-warning btn-sm">Create Subject</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ADD CALENDAR EVENT MODAL -->
+<div class="modal fade" id="addCalendarModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title"><i class="fa-solid fa-calendar-plus me-2"></i>Add Academic Event</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="addCalendarForm" onsubmit="submitAddCalendar(event)">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label">Event Title *</label>
+                        <input type="text" id="calTitle" class="form-control" required placeholder="e.g. Internal Assessment 2">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Event Category *</label>
+                        <select id="calType" class="form-select" required>
+                            <option value="exam">Examination</option>
+                            <option value="holiday">Holiday</option>
+                            <option value="event">Campus Event</option>
+                            <option value="semester_start">Semester Commencement</option>
+                            <option value="semester_end">Semester End</option>
+                        </select>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Start Date *</label>
+                            <input type="date" id="calStartDate" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">End Date *</label>
+                            <input type="date" id="calEndDate" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea id="calDesc" class="form-control" rows="2" placeholder="Details..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-info text-white btn-sm">Add to Calendar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- BROADCAST ANNOUNCEMENT MODAL -->
+<div class="modal fade" id="addAnnouncementModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title"><i class="fa-solid fa-bullhorn me-2"></i>Broadcast Announcement</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="addAnnouncementForm" onsubmit="submitAddAnnouncement(event)">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label">Headline / Title *</label>
+                        <input type="text" id="annTitle" class="form-control" required placeholder="e.g. Mid-Term Examination Schedule">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Target Audience *</label>
+                        <select id="annTarget" class="form-select" required>
+                            <option value="all">Everyone (Students & Faculty)</option>
+                            <option value="student">Students Only</option>
+                            <option value="faculty">Faculty Only</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Content / Announcement Details *</label>
+                        <textarea id="annContent" class="form-control" rows="4" required placeholder="Detailed information..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-warning btn-sm">Publish & Broadcast</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ASSIGN MENTOR MODAL (ADMIN ASSIGNS STUDENT TO FACULTY) -->
+<div class="modal fade" id="assignMentorModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fa-solid fa-people-arrows me-2"></i>Assign Student to Faculty Mentor</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="assignMentorForm" onsubmit="submitAssignMentor(event)">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label">Filter by Department (Optional)</label>
+                        <select id="assignMentorDept" class="form-select" onchange="filterAssignMentorOptions()">
+                            <option value="">All Departments</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Select Student *</label>
+                        <select id="assignMentorStudent" class="form-select" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Select Faculty Mentor *</label>
+                        <select id="assignMentorFaculty" class="form-select" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Notes (Optional)</label>
+                        <input type="text" id="assignMentorNotes" class="form-control" placeholder="e.g. Academic mentor for 5th semester">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary-custom btn-sm">Assign Mentor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- CHANGE PASSWORD MODAL -->
+<div class="modal fade" id="changePasswordModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title"><i class="fa-solid fa-lock me-2"></i>Update Password</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="changePasswordForm" onsubmit="submitChangePassword(event)">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label">Current Password *</label>
+                        <input type="password" id="curPassword" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">New Password *</label>
+                        <input type="password" id="newPassword" class="form-control" required minlength="6">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary-custom btn-sm">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/api.js?v=5"></script>
+<script src="js/admin.js?v=5"></script>
+</body>
+</html>

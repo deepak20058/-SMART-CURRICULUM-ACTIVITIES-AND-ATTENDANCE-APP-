@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartEdu – Project Report (Dept. of CSE)</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 20mm 20mm 20mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12pt;
+            line-height: 1.65;
+            color: #111111;
+            background: #e5e7eb;
+            margin: 0;
+            padding: 20px;
+        }
+        .toolbar {
+            max-width: 210mm;
+            margin: 0 auto 16px auto;
+            background: #1e3a8a;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 14px;
+        }
+        .toolbar button {
+            background: #ffffff;
+            color: #1e3a8a;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background: #ffffff;
+            margin: 0 auto 24px auto;
+            padding: 18mm 20mm 18mm 20mm;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            page-break-after: always;
+        }
+        .page:last-child {
+            page-break-after: auto;
+        }
+        .page-header {
+            border-bottom: 3px solid #7c4a1e;
+            padding-bottom: 6px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 10.5pt;
+            letter-spacing: 0.3px;
+        }
+        .page-header .proj-title {
+            font-weight: normal;
+            text-transform: uppercase;
+        }
+        .page-header .dept-tag {
+            font-size: 9.5pt;
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+        .page-body {
+            flex: 1;
+            text-align: justify;
+        }
+        .page-footer {
+            border-top: 3px solid #7c4a1e;
+            padding-top: 6px;
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10.5pt;
+        }
+        .chapter-label {
+            font-size: 13pt;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .chapter-title {
+            font-size: 14pt;
+            font-weight: bold;
+            text-decoration: underline;
+            text-align: center;
+            margin: 6px 0 20px 0;
+            text-transform: uppercase;
+        }
+        p {
+            margin: 0 0 13px 0;
+        }
+        .req-item-title {
+            font-style: italic;
+            font-weight: normal;
+            margin: 14px 0 6px 0;
+            color: #111111;
+        }
+        .req-item-body {
+            margin-left: 28px;
+            margin-bottom: 12px;
+        }
+        .code-label {
+            font-style: italic;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+        pre.code-block {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 9.2pt;
+            line-height: 1.45;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 12px 14px;
+            margin: 0 0 12px 0;
+            white-space: pre-wrap;
+            text-align: left;
+        }
+        .diagram-box {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            padding: 14px;
+            text-align: center;
+            margin: 12px 0;
+        }
+        .caption {
+            text-align: center;
+            font-size: 10.5pt;
+            margin-top: 8px;
+            margin-bottom: 14px;
+        }
+        .fig-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .fig-card {
+            border: 1px dashed #64748b;
+            background: #f8fafc;
+            padding: 16px 12px;
+            text-align: center;
+            min-height: 135px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .fig-card strong {
+            display: block;
+            color: #1e3a8a;
+            margin-bottom: 6px;
+        }
+        .ref-heading {
+            text-align: center;
+            font-size: 14pt;
+            font-weight: bold;
+            text-decoration: underline;
+            margin: 22px 0 16px 0;
+        }
+        ul.ref-list {
+            margin: 6px 0 14px 22px;
+        }
+        ul.ref-list li {
+            margin-bottom: 6px;
+        }
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .toolbar {
+                display: none;
+            }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                width: auto;
+                min-height: 257mm;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="toolbar">
+    <span><strong>SmartEdu Project Report</strong> — Formatted to match Dept. of CSE Reference Report</span>
+    <button onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<!-- PAGE 1: CHAPTER 1 -->
+<div class="page">
+    <div>
+        <div class="page-header">
+            <span class="proj-title">SMARTEDU – SMART COLLEGE MANAGEMENT SYSTEM</span>
+            <span class="dept-tag">Dept. of CSE</span>
+        </div>
+        <div class="page-body">
+            <div class="chapter-label">CHAPTER 1:</div>
+            <div class="chapter-title">INTRODUCTION</div>
+
+            <p>In today’s digital academic environment, colleges manage thousands of student records, daily class attendance entries, internal assessment marks, timetables, and faculty mentorship interactions across multiple departments. Traditional paper-based registers and disconnected spreadsheets are time-consuming, error-prone, and make real-time monitoring impractical. As student enrollments grow, institutions require a centralized web application capable of automating academic administration and attendance tracking accurately.</p>
+
+            <p>Conventional attendance tracking systems often fail to connect administrators, faculty members, and students in a single workflow. Students frequently lack timely visibility into whether their attendance meets mandatory institutional eligibility rules or how many consecutive classes they must attend to recover from a shortage. Similarly, faculty mentors lack an integrated view to inspect their assigned mentees’ student details, parent contacts, subject-wise attendance, and marks without manually consulting multiple registers.</p>
+
+            <p>The proposed <strong>SmartEdu – Smart College Management System</strong> overcomes these limitations by integrating role-based authentication, institutional administration, faculty teaching and mentorship workflows, and student academic analytics into one cohesive platform. Built using Node.js, Express.js, and a relational MySQL database, SmartEdu authenticates users strictly against hashed database credentials using bcrypt and JWT tokens, automatically routing Admin, Faculty, and Student accounts to their respective dashboards without any manual role switching.</p>
+
+            <p>For administrators, SmartEdu provides real-time institution analytics, student and faculty CRUD management, bulk Excel student import, department and subject configuration, mentor-to-student assignment, academic calendar events, downloadable PDF and Excel reports, and a live adjustable minimum attendance eligibility threshold. Any update to the required eligibility percentage immediately propagates across the Admin Attendance Monitor, Faculty Mentees view, and Student Dashboard.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+        <span>Dept. of CSE</span>
+        <span>2026 – 2027</span>
+        <span>P a g e | 1</span>
+    </div>
+</div>
+
+<!-- PAGE 2: CHAPTER 1 CONTINUED -->
+<div class="page">
+    <div>
+        <div class="page-header">
+            <span class="proj-title">SMARTEDU – SMART COLLEGE MANAGEMENT SYSTEM</span>
+            <span class="dept-tag">Dept. of CSE</span>
+        </div>
+        <div class="page-body">
+            <p>For faculty members, the system simplifies daily attendance recording with Present (P), Late (L), and Absent (A) statuses while enforcing database unique constraints to prevent duplicate entries. Faculty can publish assignments, evaluate student submissions, upload study materials, manage syllabus topics, record internal marks, review student attendance correction requests, and inspect their assigned mentees’ complete academic and parent contact profiles through the <strong>My Mentees</strong> module.</p>
+
+            <p>For students, SmartEdu offers an intuitive dashboard displaying subject-wise attendance with clickable subject-level log filtering, an automatic <strong>Smart Attendance Predictor</strong>, an on-dashboard <strong>Ineligibility Shortage Warning</strong> showing exact consecutive classes required whenever attendance drops below the institutional threshold, a daily 5-subject weekly timetable, assignment submission uploads, a personal study planner, and a <strong>Your Mentor</strong> card displaying assigned faculty mentor details.</p>
+
+            <p>Through the integration of responsive Bootstrap 5 interfaces, Chart.js analytics, RESTful APIs, and relational MySQL persistence, SmartEdu serves as a scalable, secure, and user-friendly college management system suited for real-world academic institutions.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+        <span>Dept. of CSE</span>
+        <span>2026 – 2027</span>
+        <span>P a g e | 2</span>
+    </div>
+</div>
+
+<!-- PAGE 3: CHAPTER 2 -->
+<div class="page">
+    <div>
+        <div class="page-header">
+            <span class="proj-title">SMARTEDU – SMART COLLEGE MANAGEMENT SYSTEM</span>
+            <span class="dept-tag">Dept. of CSE</span>
+        </div>
+        <div class="page-body">
+            <div class="chapter-label">CHAPTER 2:</div>
+            <div class="chapter-title">SOFTWARE REQUIREMENTS</div>
+
+            <p>To implement the proposed SmartEdu – Smart College Management System, several software tools, frameworks, and libraries are used to ensure secure authentication, accurate database persistence, and responsive user interaction. The following software components are used in the project:</p>
+
+            <div class="req-item-title">1. HTML5</div>
+            <div class="req-item-body">HTML5 (HyperText Markup Language) is used to structure the web pages of the login portal and the three separate role-based dashboards (Admin, Faculty, and Student). It organizes forms, modals, navigation sidebars, data tables, and report views cleanly.</div>
+
+            <div class="req-item-title">2. CSS3 &amp; Bootstrap 5</div>
+            <div class="req-item-body">CSS3 and Bootstrap 5 are used to style the application with a consistent navy-blue and slate design system (<code>style.css</code>), collapsible sidebar navigation, status badges, rounded cards, and responsive layouts across desktop, tablet, and mobile devices.</div>
+
+            <div class="req-item-title">3. JavaScript &amp; Chart.js</div>
+            <div class="req-item-body">Client-side JavaScript powers asynchronous REST API communication (<code>api.js</code>), dynamic dashboard controllers (<code>admin.js</code>, <code>faculty.js</code>, <code>student.js</code>), interactive filtering, and Chart.js visualizations for monthly attendance trends and department distributions.</div>
+
+            <div class="req-item-title">4. Node.js &amp; Express.js</div>
+            <div class="req-item-body">Node.js serves as the backend runtime environment, while Express.js manages modular REST API routes (<code>auth.js</code>, <code>admin.js</code>, <code>faculty.js</code>, <code>student.js</code>, <code>notifications.js</code>, <code>reports.js</code>), protected HTML page routing, and centralized error handling.</div>
+        </div>
+    </div>
+    <div class="page-footer">
+        <span>Dept. of CSE</span>
+        <span>2026 – 2027</span>
+        <span>P a g e | 3</span>
+    </div>
+</div>
+
+<!-- PAGE 4: CHAPTER 2 CONTINUED -->
+<div class="page">
+    <div>
+        <div class="page-header">
+            <span class="proj-title">SMARTEDU – SMART COLLEGE MANAGEMENT SYSTEM</span>
+            <span class="dept-tag">Dept. of CSE</span>
+        </div>
+        <div class="page-body">
+            <div class="req-item-title">5. MySQL (mysql2/promise)</div>
+            <div class="req-item-body">MySQL serves as the relational database management system storing all institutional records across 26 normalized tables—including <code>users</code>, <code>students</code>, <code>faculty</code>, <code>departments</code>, <code>subjects</code>, <code>attendance</code>, <code>assignments</code>, <code>internal_marks</code>, <code>timetable</code>, <code>mentor_assignments</code>, <code>notifications</code>, <code>activity_logs</code>, and <code>system_settings</code>.</div>
+
+            <div class="req-item-title">6. JWT &amp; bcrypt</div>
+            <div class="req-item-body">JSON Web Tokens (<code>jsonwebtoken</code>) and <code>bcrypt</code> password hashing provide secure authentication and strict role-based authorization middleware (<code>middleware/auth.js</code>), preventing unauthorized cross-role access to Admin, Faculty, and Student resources.</div>
+
+            <div class="req-item-title">7. Multer</div>
+            <div class="req-item-body">Multer handles multipart file uploads for faculty assignment attachments, student assignment submissions, downloadable study materials, and bulk student Excel spreadsheets with file type and size validation.</div>
+
+            <div class="req-item-title">8. ExcelJS &amp; PDFKit</div>
+            <div class="req-item-body">ExcelJS is used to import student rosters from <code>.xlsx</code> files and export formatted student directory and attendance spreadsheets, while PDFKit generates downloadable official PDF attendance summary reports directly from MySQL records.</div>
+
+            <p style="margin-top: 18px;">Together, these software components provide a secure, modular, and scalable full-stack architecture capable of managing college academics, attendance eligibility, mentorship, and reporting reliably.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+        <span>Dept. of CSE</span>
+        <span>2026 – 2027</span>
+        <span>P a g e | 4</span>
+    </div>
+</div>
+
+<!-- PAGE 5: CHAPTER 3 ARCHITECTURE DIAGRAM -->
+<div class="page">
+    <div>
+        <div class="page-header">
+            <span class="proj-title">SMARTEDU – SMART COLLEGE MANAGEMENT SYSTEM</span>
+            <span class="dept-tag">Dept. of CSE</span>
+        </div>
+        <div class="page-body">
+            <div class="chapter-label">CHAPTER 3:</div>
+            <div class="chapter-title">IMPLEMENTATION</div>
+
+            <div class="diagram-box">
+                <svg viewBox="0 0 760 450" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: Segoe UI, Arial, sans-serif;">
+                    <rect x="260" y="10" width="240" height="42" rx="8" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+                    <text x="380" y="36" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Login Portal (Email &amp; Password)</text>
+
+                    <line x1="380" y1="52" x2="380" y2="78" stroke="#475569" stroke-width="1.5"/>
+                    <rect x="210" y="78" width="340" height="44" rx="8" fill="#ede9fe" stroke="#5b21b6" stroke-width="1.5"/>
+                    <text x="380" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Auth Middleware (/api/auth/login)</text>
+                    <text x="380" y="114" text-anchor="middle" font-size="10.5" fill="#475569">bcrypt Verification + JWT Token + DB Role Routing</text>
+
+                    <line x1="380" y1="122" x2="380" y2="145" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="125" y1="145" x2="635" y2="145" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="125" y1="145" x2="125" y2="165" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="380" y1="145" x2="380" y2="165" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="635" y1="145" x2="635" y2="165" stroke="#475569" stroke-width="1.5"/>
+
+                    <!-- Admin Column -->
+                    <rect x="25" y="165" width="200" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <text x="125" y="188" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Admin Dashboard</text>
+                    <rect x="25" y="210" width="200" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+                    <text x="125" y="229" text-anchor="middle" font-size="10.5" fill="#065f46">Students, Faculty &amp; Bulk Excel</text>
+                    <rect x="25" y="246" width="200" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+                    <text x="125" y="265" text-anchor="middle" font-size="10.5" fill="#065f46">Attendance Monitor &amp; Eligibility %</text>
+                    <rect x="25" y="282" width="200" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+                    <text x="125" y="301" text-anchor="middle" font-size="10.5" fill="#065f46">Mentor Assignments &amp; Reports</text>
+
+                    <!-- Faculty Column -->
+                    <rect x="280" y="165" width="200" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                    <text x="380" y="188" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Faculty Dashboard</text>
+                    <rect x="280" y="210" width="200" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+                    <text x="380" y="229" text-anchor="middle" font-size="10.5" fill="#065f46">Subjects &amp; P/L/A Attendance</text>
+                    <rect x="280" y="246" width="200" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+                    <text x="380" y="265" text-anchor="middle" font-size="10.5" fill="#065f46">Assignments, Marks &amp; Materials</text>
+                    <rect x="280" y="282" width="200" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+                    <text x="380" y="301" text-anchor="middle" font-size="10.5" fill="#065f46">My Mentees Dossier (Parents/Marks)</text>
+
+                    <!-- Student Column -->
+                    <rect x="535" y="165" width="200" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+                    <text x="635" y="188" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Student Dashboard</text>
+                    <rect x="535" y="210" width="200" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+                    <text x="635" y="229" text-anchor="middle" font-size="10.5" fill="#065f46">Ineligibility Alert &amp; Predictor</text>
+                    <rect x="535" y="246" width="200" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+                    <text x="635" y="265" text-anchor="middle" font-size="10.5" fill="#065f46">Subject-Click Attendance Filter</text>
+                    <rect x="535" y="282" width="200" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+                    <text x="635" y="301" text-anchor="middle" font-size="10.5" fill="#065f46">5-Subj Timetable &amp; Your Mentor</text>
+
+                    <line x1="125" y1="312" x2="125" y2="355" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="380" y1="312" x2="380" y2="355" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="635" y1="312" x2="635" y2="355" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="125" y1="355" x2="635" y2="355" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="380" y1="355" x2="380" y2="375" stroke="#475569" stroke-width="1.5"/>
+
+                    <rect x="190" y="375" width="380" height="52" rx="8" fill="#0f172a" stroke="#1e3a8a" stroke-width="1.5"/>
+                    <text x="380" y="398" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">Express.js REST API + MySQL Database (smartedu)</text>
+                    <text x="380" y="416" text-anchor="middle" font-size="10.5" fill="#cbd5e1">26 Relational Tables • Parameterized SQL • PDF/Excel Exports</text>
+                </svg>
+            </div>
+            <div class="caption">Fig. 3.1 System &amp; Role-Based UI Architecture Diagram of SmartEdu</div>
+        </div>
+    </div>
+    <div class="page-footer">
+        <span>Dept. of CSE</span>
+        <span>2026 – 2027</span>
+        <span>P a g e | 5</span>
+    </div>
+</div>
+
+<!-- PAGE 6: CHAPTER 3 SOURCE CODE -->
+<div class="page">
+    <div>
+        <div class="page-header">
+            <span class="proj-title">SMARTEDU – SMART COLLEGE MANAGEMENT SYSTEM</span>
+            <span class="dept-tag">Dept. of CSE</span>
+        </div>
+        <div class="page-body">
+            <div class="code-label">SOURCE CODE (sample) :</div>
+<pre class="code-block">const { getAttendanceThreshold } = require("../utils/settings");
+
+router.get("/dashboard-stats", async (req, res) =&gt; {
+    try {
+        const studentId = req.user.profileId || await getStudentProfileId(req.user.id);
+        if (!studentId) {
+            return res.status(404).json({ success: false, message: "Student profile not linked." });
+        }
+
+        const [[attTotals]] = await db.execute(`
+            SELECT COUNT(*) as totalClasses,
+                   SUM(CASE WHEN status IN ('P', 'L') THEN 1 ELSE 0 END) as attendedClasses
+            FROM attendance WHERE student_id = ?
+        `, [studentId]);
+
+        const threshold = await getAttendanceThreshold();
+        const p = threshold / 100;
+        const totalConducted = Number(attTotals.totalClasses) || 0;
+        const totalAttended = Number(attTotals.attendedClasses) || 0;
+        const overallAttendance = totalConducted &gt; 0
+            ? Math.round((totalAttended / totalConducted) * 1000) / 10 : 100;
+        const isEligible = overallAttendance &gt;= threshold;
+        const classesNeeded = (!isEligible &amp;&amp; totalConducted &gt; 0 &amp;&amp; p &lt; 1)
+            ? Math.max(1, Math.ceil((p * totalConducted - totalAttended) / (1 - p))) : 0;
+
+        res.json({
+            success: true,
+            stats: { overallAttendance, totalConducted, totalAttended,
+                     eligibilityThreshold: threshold, isEligible, classesNeeded }
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: "Failed to load student stats." });
+    }
+});</pre>
+
+<pre class="code-block">router.put("/settings/attendance-eligibility", async (req, res) =&gt; {
+    try {
+        const num = Number(req.body.threshold);
+        if (!Number.isFinite(num) || num &lt; 1 || num &gt; 100) {
+            return res.status(400).json({ success: false, message: "Must be 1% to 100%." });
+        }
+        const savedThreshold = await setAttendanceThreshold(num, req.user.id);
+        await logAdminAction(req.user.id, "UPDATE_ATTENDANCE_ELIGIBILITY",
+            `Updated minimum attendance eligibility threshold to ${savedThreshold}%`, req.ip);
+        res.json({ success: true, threshold: savedThreshold,
+            message: `Minimum attendance eligibility updated to ${savedThreshold}%!` });
+    } catch (error) {
+        res.status(500).json({ success: false, message: "Failed to update eligibility." });
+    }
+});</pre>
+            <p style="font-style: italic; font-size: 11pt;"><strong>Note:</strong> The above code is part of the SmartEdu backend and belongs to <code>routes/student.js</code> and <code>routes/admin.js</code>.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+        <span>Dept. of CSE</span>
+        <span>2026 – 2027</span>
+        <span>P a g e | 6</span>
+    </div>
+</div>
+
+<!-- PAGE 7: CHAPTER 4 RESULT -->
+<div class="page">
+    <div>
+        <div class="page-header">
+            <span class="proj-title">SMARTEDU – SMART COLLEGE MANAGEMENT SYSTEM</span>
+            <span class="dept-tag">Dept. of CSE</span>
+        </div>
+        <div class="page-body">
+            <div class="chapter-label">CHAPTER 4:</div>
+            <div class="chapter-title">RESULT</div>
+
+            <p>The SmartEdu application was verified across all three user roles with 80 active students (20 across each of CSE, ECE, MECH, and CIVIL), 20 faculty members (5 per department), 20 subjects, 120 weekly timetable entries (5 subjects daily Monday–Saturday), 80 mentor-mentee mappings, and real attendance and internal marks records. All 45 automated API and security tests in <code>test_suite.js</code> passed.</p>
+
+            <div class="fig-grid">
+                <div class="fig-card">
+                    <strong>Fig. 4.1 Role-Based Login Portal</strong>
+                    <span style="font-size: 10pt; color: #475569;">Paste screenshot of <code>http://localhost:3000</code> showing database-driven authentication without manual role switching.</span>
+                </div>
+                <div class="fig-card">
+                    <strong>Fig. 4.2 Admin Overview &amp; Charts</strong>
+                    <span style="font-size: 10pt; color: #475569;">Paste screenshot of Admin Dashboard overview cards, monthly attendance chart, and department distribution.</span>
+                </div>
+                <div class="fig-card">
+                    <strong>Fig. 4.3 Attendance Monitor &amp; Eligibility %</strong>
+                    <span style="font-size: 10pt; color: #475569;">Paste screenshot of Admin Attendance Monitor showing +/- eligibility threshold controls and Eligible/Ineligible badges.</span>
+                </div>
+                <div class="fig-card">
+                    <strong>Fig. 4.4 Faculty My Mentees Dossier</strong>
+                    <span style="font-size: 10pt; color: #475569;">Paste screenshot of Faculty My Mentees modal showing student details, parent contact info, attendance, and marks.</span>
+                </div>
+                <div class="fig-card">
+                    <strong>Fig. 4.5 Student Ineligibility Alert &amp; Filter</strong>
+                    <span style="font-size: 10pt; color: #475569;">Paste screenshot of Student Dashboard shortage warning (classes needed out of total) and clickable subject filter.</span>
+                </div>
+                <div class="fig-card">
+                    <strong>Fig. 4.6 Daily 5-Subject Timetable &amp; Mentor</strong>
+                    <span style="font-size: 10pt; color: #475569;">Paste screenshot of Student Monday–Saturday 5-subject timetable and Your Mentor details card.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="page-footer">
+        <span>Dept. of CSE</span>
+        <span>2026 – 2027</span>
+        <span>P a g e | 7</span>
+    </div>
+</div>
+
+<!-- PAGE 8: CHAPTER 5 & REFERENCES -->
+<div class="page">
+    <div>
+        <div class="page-header">
+            <span class="proj-title">SMARTEDU – SMART COLLEGE MANAGEMENT SYSTEM</span>
+            <span class="dept-tag">Dept. of CSE</span>
+        </div>
+        <div class="page-body">
+            <div class="chapter-label">CHAPTER 5:</div>
+            <div class="chapter-title">CONCLUSION AND FUTURE SCOPE</div>
+
+            <p>The <strong>SmartEdu – Smart College Management System</strong> provides an efficient, secure, and user-friendly digital platform for college administration, faculty instruction, mentorship, and student academic tracking. Built on Node.js, Express.js, Bootstrap 5, and MySQL, the system enforces role-based security, eliminates duplicate attendance entries, automates PDF/Excel reporting, and dynamically evaluates exam eligibility across all dashboards.</p>
+
+            <p>Future enhancements to further expand the scalability and capabilities of SmartEdu include:</p>
+
+            <div class="req-item-title">1. Automated Parent Email &amp; SMS Notifications</div>
+            <div class="req-item-body">Integrate SMTP email and SMS gateways to alert parents automatically whenever a student’s attendance drops below the institution’s required eligibility percentage.</div>
+
+            <div class="req-item-title">2. Mobile Application Support</div>
+            <div class="req-item-body">Develop a companion Android/iOS mobile client consuming the existing REST APIs for instant push notifications, daily schedules, and attendance updates.</div>
+
+            <div class="req-item-title">3. Biometric / RFID Classroom Integration</div>
+            <div class="req-item-body">Connect hardware biometric or RFID classroom terminals directly to the attendance backend for automated lecture check-ins.</div>
+
+            <div class="req-item-title">4. Consolidated Semester Transcripts &amp; Cloud Deployment</div>
+            <div class="req-item-body">Add university semester grade processing with SGPA/CGPA transcript exports and deploy on cloud infrastructure with automated MySQL backups.</div>
+
+            <div class="ref-heading">REFERENCES</div>
+            <ul class="ref-list">
+                <li>Node.js Documentation: https://nodejs.org/docs/latest/api/</li>
+                <li>Express.js Web Framework: https://expressjs.com/</li>
+                <li>MySQL 8.0 Reference Manual: https://dev.mysql.com/doc/refman/8.0/en/</li>
+                <li>Bootstrap 5 &amp; Chart.js Documentation: https://getbootstrap.com/docs/5.3/ | https://www.chartjs.org/docs/latest/</li>
+                <li>JWT, bcrypt, Multer, ExcelJS &amp; PDFKit: https://github.com/auth0/node-jsonwebtoken | https://pdfkit.org/</li>
+            </ul>
+        </div>
+    </div>
+    <div class="page-footer">
+        <span>Dept. of CSE</span>
+        <span>2026 – 2027</span>
+        <span>P a g e | 8</span>
+    </div>
+</div>
+
+</body>
+</html>

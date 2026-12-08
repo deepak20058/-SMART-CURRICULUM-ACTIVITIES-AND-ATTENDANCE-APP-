@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartEdu | User Management</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #0b1020;
+    color: #f1f5f9;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #a78bfa;
+}
+
+header p {
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-weight: 600;
+}
+
+.back-btn {
+    background: #29344c;
+    color: white;
+}
+
+.panel {
+    background: #151e33;
+    border: 1px solid #29344c;
+    border-radius: 13px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+    font-size: 19px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    background: #0b1020;
+    color: white;
+    border: 1px solid #35415c;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #a78bfa;
+}
+
+.add-btn {
+    background: linear-gradient(100deg, #7c3aed, #5b4bd8);
+    color: white;
+    margin-top: 20px;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #29344c;
+    font-size: 13px;
+}
+
+th {
+    color: #a78bfa;
+    background: #1b2740;
+}
+
+td {
+    color: #e2e8f0;
+}
+
+.status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.active-status {
+    background: #123d36;
+    color: #6ee7b7;
+}
+
+.inactive-status {
+    background: #47262d;
+    color: #fda4af;
+}
+
+.toggle-btn {
+    background: #45316f;
+    color: #ddd6fe;
+    padding: 7px 10px;
+}
+
+.empty {
+    color: #94a3b8;
+    padding: 20px 0;
+}
+
+@media(max-width: 650px) {
+    body {
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>SmartEdu</h1>
+            <p>Admin Panel / User Management</p>
+        </div>
+
+        <button class="back-btn" onclick="window.location.href='/dashboard.html'">
+            Back to Dashboard
+        </button>
+    </header>
+
+    <!-- ADD USER FORM -->
+    <div class="panel">
+
+        <h2>➕ Add Student / Faculty</h2>
+
+        <form id="userForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        maxlength="100"
+                        placeholder="Enter full name"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter email address"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="password">Temporary Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        minlength="8"
+                        placeholder="Minimum 8 characters"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="role">Select Role</label>
+                    <select id="role" required>
+                        <option value="">Choose role</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button class="add-btn" id="addBtn" type="submit">
+                Create Account
+            </button>
+
+            <p class="message" id="message" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+    <!-- USER LIST -->
+    <div class="panel">
+
+        <h2>👥 Registered Students & Faculty</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="userTable">
+                    <tr>
+                        <td colspan="6">Loading users...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const userForm = document.getElementById("userForm");
+const message = document.getElementById("message");
+const addBtn = document.getElementById("addBtn");
+const userTable = document.getElementById("userTable");
+
+
+// CHECK ADMIN LOGIN
+async function checkAdmin() {
+    try {
+        const response = await fetch("/api/auth/me", {
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            window.location.replace("/");
+            return false;
+        }
+
+        const data = await response.json();
+        const user = data.user || data;
+
+        if (!user || user.role !== "admin") {
+            alert("Only administrators can access this page.");
+            window.location.replace("/dashboard.html");
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+        console.error(error);
+        window.location.replace("/");
+        return false;
+    }
+}
+
+
+// CREATE USER
+userForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const role = document.getElementById("role").value;
+
+    addBtn.disabled = true;
+    message.textContent = "Creating account...";
+    message.style.color = "#a78bfa";
+
+    try {
+
+        const response = await fetch("/api/admin/users", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify({
+                name,
+                email,
+                password,
+                role
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to create account.");
+        }
+
+        message.textContent = data.message;
+        message.style.color = "#6ee7b7";
+
+        userForm.reset();
+
+        await loadUsers();
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        message.style.color = "#fda4af";
+
+    } finally {
+        addBtn.disabled = false;
+    }
+
+});
+
+
+// LOAD USERS
+async function loadUsers() {
+
+    try {
+
+        const response = await fetch("/api/admin/users", {
+            credentials: "same-origin"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load users.");
+        }
+
+        userTable.replaceChildren();
+
+        if (!data.users || data.users.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 6;
+            cell.textContent = "No student or faculty accounts found.";
+
+            row.appendChild(cell);
+            userTable.appendChild(row);
+            return;
+        }
+
+        data.users.forEach(user => {
+
+            const row = document.createElement("tr");
+
+            function addCell(value) {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+                return cell;
+            }
+
+            addCell(user.id);
+            addCell(user.name);
+            addCell(user.email);
+            addCell(user.role.toUpperCase());
+
+            const statusCell = addCell("");
+
+            const status = document.createElement("span");
+            status.className = "status " +
+                (user.is_active ? "active-status" : "inactive-status");
+
+            status.textContent = user.is_active ? "Active" : "Inactive";
+            statusCell.appendChild(status);
+
+            const actionCell = addCell("");
+
+            const button = document.createElement("button");
+            button.className = "toggle-btn";
+            button.textContent = user.is_active ? "Deactivate" : "Activate";
+
+            button.addEventListener("click", () => {
+                updateStatus(user.id, !Boolean(user.is_active));
+            });
+
+            actionCell.appendChild(button);
+            userTable.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        userTable.replaceChildren();
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 6;
+        cell.textContent = error.message;
+
+        row.appendChild(cell);
+        userTable.appendChild(row);
+
+    }
+}
+
+
+// ACTIVATE / DEACTIVATE USER
+async function updateStatus(userId, isActive) {
+
+    const action = isActive ? "activate" : "deactivate";
+
+    if (!confirm(`Are you sure you want to ${action} this account?`)) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/admin/users/${userId}/status`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    is_active: isActive
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to update account.");
+        }
+
+        alert(data.message);
+        await loadUsers();
+
+    } catch (error) {
+        alert(error.message);
+    }
+
+}
+
+
+// INITIALIZE PAGE
+async function initializePage() {
+    const isAdmin = await checkAdmin();
+
+    if (isAdmin) {
+        await loadUsers();
+    }
+}
+
+initializePage();
+
+</script>
+
+</body>
+</html>
